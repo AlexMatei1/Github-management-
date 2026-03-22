@@ -1,0 +1,54 @@
+{
+  "name": "github-account-manager",
+  "version": "1.0.0",
+  "description": "Manage and organize multiple GitHub accounts in a spreadsheet-like desktop app",
+  "main": "main.js",
+  "author": "GitHub Account Manager",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "build": "electron-builder --win --x64",
+    "build:portable": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.githubaccountmanager.app",
+    "productName": "GitHub Account Manager",
+    "copyright": "Copyright © 2024 GitHub Account Manager",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GitHub Account Manager",
+      "deleteAppDataOnUninstall": false,
+      "license": "LICENSE.txt"
+    }
+  }
+}
